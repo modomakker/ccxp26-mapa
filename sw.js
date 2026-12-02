@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para funcionar sem internet (o sinal no evento costuma ser ruim).
 // Ao publicar uma versão nova, troque o número abaixo.
-const CACHE = 'ccxp26-mapa-v3';
+const CACHE = 'ccxp26-mapa-v4';
 const CORE = ['./', 'index.html', 'css/style.css', 'js/config.js', 'js/data.js', 'js/app.js', 'manifest.webmanifest', 'assets/icon-192.png'];
 
 self.addEventListener('install', (e) => {
