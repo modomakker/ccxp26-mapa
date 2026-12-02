@@ -1,0 +1,14 @@
+{
+  "rules": {
+    "salas": {
+      "$sala": {
+        ".read": "$sala.length >= 6 && $sala.length <= 8",
+        "$pessoa": {
+          ".write": "$sala.length >= 6 && $sala.length <= 8 && $pessoa.length >= 8 && $pessoa.length <= 16",
+          ".validate": "newData.hasChildren(['n', 'sp', 't']) && newData.child('n').isString() && newData.child('n').val().length <= 20 && newData.child('sp').isString() && newData.child('sp').val().length <= 40 && newData.child('t').isNumber()",
+          "$outro": { ".validate": "$outro === 'n' || $outro === 'sp' || $outro === 't'" }
+        }
+      }
+    }
+  }
+}
