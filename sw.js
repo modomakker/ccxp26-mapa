@@ -1,10 +1,10 @@
 // Guarda o app no aparelho para funcionar sem internet (o sinal no evento costuma ser ruim).
 // Ao publicar uma versão nova, troque o número abaixo.
-const CACHE = 'ccxp26-mapa-v4';
+const CACHE = 'ccxp26-mapa-v5';
 const CORE = ['./', 'index.html', 'css/style.css', 'js/config.js', 'js/data.js', 'js/app.js', 'manifest.webmanifest', 'assets/icon-192.png'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -20,7 +20,7 @@ self.addEventListener('fetch', (e) => {
   // Logos (outro domínio): tenta a rede e guarda o que conseguir, para rever offline.
   e.respondWith(caches.open(CACHE).then(async (cache) => {
     const hit = await cache.match(req, { ignoreSearch: same });
-    const net = fetch(req).then((res) => { if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone()); return res; });
+    const net = fetch(req, same ? { cache: 'no-cache' } : undefined).then((res) => { if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone()); return res; });
     if (hit) { net.catch(() => {}); return hit; }
     return net.catch(() => (req.mode === 'navigate' ? cache.match('index.html') : Response.error()));
   }));
